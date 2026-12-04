@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts | Traditional VS Digital Survey</title>
+    <!-- This same stylesheet is used by all four pages. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Traditional VS Digital Survey</h1>
+    <p>CS 111 – Project 03</p>
+    <!-- Keep this navigation menu on every page. -->
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="analysis.html">Data and Analysis</a> |
+        <a href="charts.html">Charts</a> |
+        <a href="results.html">Results and Conclusions</a>
+    </p>
+    <hr>
+
+    <h2>Survey Charts</h2>
+    <p>These three charts summarize the survey's results. The chart values are entered manually in the JavaScript code.</p>
+
+    <!-- Load the Chart.js library before creating any charts. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <h3>Section Title</h3>
+    <p>Which did you start drawing when you were beginning as an artist/animator?</p>
+
+    <canvas width="500" height="240" id="computerChart" role="img" aria-label="Mac versus Windows: number of students.">Mac versus Windows: number of students.</canvas>
+
+    <script>
+        // Chart 1: Bar chart. Replace labels and values with your Excel results.
+        new Chart(document.getElementById('computerChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Traditional', 'Digital'],
+                datasets: [{
+                    label: 'Number of Artists/Animators',
+                    data: [14, 11],
+                    backgroundColor: ['#3276a8', '#e39842']
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: ' ' },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Artists/Animators' } } }
+            }
+        });
+    </script>
+
+    <h3>Section Title</h3>
+    <p>How would you rate drawing troditionally out of 5?</p>
+
+    <canvas width="500" height="240" id="phoneChart" role="img" aria-label="iPhone versus Android: number of students.">iPhone versus Android: number of students.</canvas>
+
+    <script>
+        // Chart 2: Pie chart. Labels and data must be in the same order.
+        new Chart(document.getElementById('phoneChart'), {
+            type: 'pie',
+            data: {
+                labels: ['1', '2', '3', '4', '5'],
+                datasets: [{
+                    label: 'Number of Artists/Animators',
+                    data: [7, 13, 20, 27, 33],
+                    backgroundColor: ['#3276a8', '#e39842', '#2c5a80', '#f4c47e', '#5a8c9e']
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: ' ' },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+
+    <h3>Section Title</h3>
+    <p>As an artist/animator, which do you draw more when it comes to your art?</p>
+
+    <canvas width="500" height="240" id="hoursChart" role="img" aria-label="Average hours per week for each major category.">Average hours per week for each major category.</canvas>
+
+    <script>
+        // Chart 3: Bar chart using averages calculated from the dataset.
+        new Chart(document.getElementById('hoursChart'), {
+            type: 'bar',
+            data: {
+                labels: ["Traditional", "Digital"],
+                datasets: [{
+                    label: 'Label',
+                    data: [6, 19],
+                    backgroundColor: ['#3276a8', '#e39842']
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: ' ' },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Artists/Animators' } } }
+            }
+        });
+    </script>
+
+    <hr>
+    <p>Mario Hernandez-Pagoada</p>
+</body>
+</html>
